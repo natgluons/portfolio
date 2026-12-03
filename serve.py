@@ -5,7 +5,7 @@ Run from the project root:
 
     python serve.py
 
-Then open http://localhost:8123/.
+Then open http://localhost:5123/.
 
 The site links to clean URLs such as /home and /experience. GitHub Pages
 resolves those automatically, but Python's stock http.server does not. This
@@ -21,7 +21,7 @@ from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parent
-PORT = 8123
+PORT = 5123
 
 
 class PortfolioRequestHandler(SimpleHTTPRequestHandler):

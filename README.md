@@ -14,9 +14,9 @@ From the project root:
 python serve.py
 ```
 
-Then open **http://localhost:8123/**.
+Then open **http://localhost:5123/**.
 
-`serve.py` serves the site on port 8123 and maps the clean URLs used by the
+`serve.py` serves the site on port 5123 and maps the clean URLs used by the
 navigation (`/home`, `/experience`, `/questlog`) to their matching `.html`
 files, so you can click through every page locally instead of opening each
 HTML file separately.

@@ -6802,7 +6802,7 @@ html[data-theme='light'] .why-me-section {
 }
 
 html[data-theme='light'] body.page-trackrecord .why-me-feature {
-    background: color-mix(in srgb, var(--accent-tertiary) 24%, var(--surface-card));
+    background: color-mix(in srgb, var(--accent-tertiary) 29%, var(--surface-card));
 }
 
 .why-me-grid {
@@ -9373,8 +9373,7 @@ body.page-workexperience .timeline-card__art {
     border-radius: 0;
     object-fit: cover;
     object-position: center;
-    transform: scale(1.38);
-    transform-origin: center;
+    transform: scale(1.15);
 }
 
 body.page-workexperience .timeline .expand-btn {
