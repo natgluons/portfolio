@@ -9832,6 +9832,12 @@ body.page-home .carousel-item .project-number {
     box-shadow: none;
 }
 
+html[data-theme='dark'] body.page-home .carousel-item .project-number {
+    background: rgba(255, 214, 143, .16) !important;
+    border-color: rgba(255, 214, 143, .58) !important;
+    color: #ffe8b6 !important;
+}
+
 body.page-home .carousel-item .project-btn {
     padding: .75rem 1.6rem !important;
 }
