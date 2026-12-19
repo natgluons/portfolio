@@ -276,7 +276,7 @@ html.nat-intro-active .welcome-popup {
 }
 
 .nat-intro__decor--mountain-left {
-    bottom: 22px;
+    bottom: 0;
     left: -7%;
     width: min(52vw, 760px);
     opacity: 0.6;
@@ -284,7 +284,7 @@ html.nat-intro-active .welcome-popup {
 
 .nat-intro__decor--mountain-right {
     right: -7%;
-    bottom: 22px;
+    bottom: 0;
     width: min(52vw, 760px);
     opacity: 0.6;
 }
@@ -775,18 +775,7 @@ html.nat-intro-active .welcome-popup {
 }
 
 .nat-intro__footer {
-    position: absolute;
-    right: 0;
-    bottom: 0;
-    left: 50%;
-    z-index: 4;
-    width: 100vw;
-    height: clamp(48px, 6.4vh, 68px);
-    background-position: bottom center;
-    background-repeat: no-repeat;
-    background-size: 100% 100%;
-    pointer-events: none;
-    transform: translateX(-50%);
+    display: none !important;
 }
 
 .nat-intro__prelude {

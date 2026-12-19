@@ -66,7 +66,6 @@
         const preludeMascot = root.querySelector('.nat-intro__prelude-mascot');
         const bookMascot = root.querySelector('.nat-intro__mascot');
         const introCenter = root.querySelector('.nat-intro__center');
-        const footer = root.querySelector('.nat-intro__footer');
         const explicitTheme = config.theme === 'light' || config.theme === 'dark' ? config.theme : null;
         const onEnter = typeof config.onEnter === 'function' ? config.onEnter : null;
         const motionQuery = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
@@ -183,10 +182,6 @@
                         : PNG_BASE + nextTheme + '-' + name + '.png?v=nath-fancy-20261220';
                 }
             });
-
-            if (footer) {
-                footer.style.backgroundImage = 'url("' + SVG_BASE + nextTheme + '/intro-pixel-grass-footer.svg")';
-            }
 
             root.querySelectorAll('img').forEach(function (image) {
                 if (image.complete && image.naturalWidth > 0) {
