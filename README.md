@@ -1,4 +1,4 @@
-# Hi, I'm Natasha ✦
+# Hi, I'm Natasha. 
 
 Welcome to my repository, where I designed and built my web portfolio from scratch.
 
@@ -10,4 +10,4 @@ Inside, you'll find my work across AI/ML engineering, research, creative project
 
 If you're looking to run or inspect the project locally, see [context-for-dev.md](context-for-dev.md).
 
-Like the design? I also co-run [Vowfable](https://vowfable.arpicato.com/) with my husband, where we create custom portfolios, business websites, and digital wedding invitations.
+Like the design? I also co-run a design studio to make custom portfolio like this, business websites, and sihital wedding invitations. Check [Vowfable](https://vowfable.arpicato.com/) for more informations. 
