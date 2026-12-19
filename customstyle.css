@@ -8919,7 +8919,7 @@ body.page-home .carousel-item {
     }
 }
 
-body.page-home .pixel-brand__icon {
+.pixel-brand__icon {
     display: inline-grid;
     width: 1.25em;
     height: 1.25em;
@@ -9734,7 +9734,7 @@ html[data-theme='dark'] .record-card {
 }
 
 body.page-home .game-hud {
-    padding: .5rem .95rem;
+    padding: .58rem 2.05rem;
     border-radius: 999px;
     border: 1px solid color-mix(in srgb, var(--accent-primary) 28%, var(--panel-border));
     background: color-mix(in srgb, var(--surface-card) 86%, transparent);
@@ -9752,7 +9752,8 @@ body.page-home #image01 .frame {
 }
 
 body.page-home .hero-quest {
-    padding: .48rem .95rem;
+    padding: .62rem 2.2rem;
+    margin: .35rem 0 1.4rem;
     border-width: 1px;
     border-radius: 999px;
     border-color: color-mix(in srgb, var(--accent-primary) 55%, transparent);
@@ -10300,6 +10301,35 @@ html[data-theme='light'] .icon-whatsapp a {
 html[data-theme='light'] .icon-whatsapp a svg {
     fill: #ffffff;
     filter: none;
+}
+
+/* Shared navbar & brand mark consistency across all pages */
+body.page-home .main-header,
+body.page-workexperience .main-header,
+body.page-trackrecord .main-header {
+    font-size: 16px;
+    line-height: 1;
+}
+
+body.page-home .pixel-brand,
+body.page-workexperience .pixel-brand,
+body.page-trackrecord .pixel-brand {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    line-height: 1;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+body.page-home .pixel-brand__icon,
+body.page-workexperience .pixel-brand__icon,
+body.page-trackrecord .pixel-brand__icon {
+    display: inline-grid;
+    width: 1.25em;
+    height: 1.25em;
+    place-items: center;
+    line-height: 1;
 }
 
 @media (prefers-reduced-motion: reduce) {
