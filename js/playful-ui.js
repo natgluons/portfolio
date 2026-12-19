@@ -163,6 +163,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const funFacts = [
       "I once worked with NASA-affiliated researchers to figure out how Mars got its moons.",
       "I spent part of my master's degree simulating how asteroids would break.",
+      "My Master's was a 1-year program from Imperial College London.",
       "My husband and I co-founded Vowfable, a digital wedding invitation platform.",
       "I love writing stories, playing games, and lifting weights.",
       "I think games are one of the coolest ways to tell a story.",
@@ -182,10 +183,10 @@ document.addEventListener('DOMContentLoaded', () => {
       "I believe a little curiosity can take you to some pretty unexpected places.",
       "I've worked with satellite data to learn more about Earth's climate and atmosphere.",
       "I once wrote a research paper on economics and finance, and made both to the Top 10 finalists.",
-      "I love games filled with adorable animals and strange little creatures like Palworld and Aniimo.",
+      "I love games filled with adorable little creatures like Palworld and Aniimo.",
       "I love exploring mysterious worlds full of creatures like in Subnautica.",
       "I think crows are ridiculously cute. They're basically silly flying furballs.",
-      "If a game lets me befriend, collect, or take care of cute creatures, I'm probably going to play it."
+      "If a game lets me befriend/collect creatures, I'm going to play it."
     ];
 
     let deck = [];
