@@ -110,6 +110,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const funFacts = [
         "I once worked with NASA-affiliated researchers to figure out how Mars got its moons.",
         "I spent part of my master's degree simulating how asteroids would break.",
+        "Fun fact: My husband and I co-founded Vowfable, a design studio where we craft digital wedding invitations and custom sites.",
         "I love writing stories, playing games, and lifting weights.",
         "I think games are one of the coolest ways to tell a story.",
         "I got a fully funded LPDP scholarship to study at Imperial College London.",
