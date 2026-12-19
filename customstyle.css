@@ -7689,9 +7689,7 @@ body.page-home .carousel-item .project-btn {
 }
 
 body.page-home .carousel-item .project-btn::after {
-    content: '↗';
-    font-size: 1.1em;
-    line-height: 1;
+    content: none;
 }
 
 body.page-home .carousel-item .project-btn:hover {
@@ -8473,7 +8471,7 @@ body.page-trackrecord .section-heading__hash {
 }
 
 /* ==========================================================================
-   NAT.EXE decorative SVG kit - theme-aware scene layers & ornaments
+   nath decorative SVG kit - theme-aware scene layers & ornaments
    Uses assets/icons/{light,dark}/ so every decoration follows the active theme.
    ========================================================================== */
 :root {
@@ -9653,4 +9651,610 @@ body.page-workexperience .tech-stack-row p span {
     }
 
     body.page-workexperience .tech-stack-row { gap: .25rem; }
+}
+
+/* ==========================================================================
+   Subtle adult elegance polish - softer shadows, refined hairline borders,
+   and poised typography while preserving the signature lavender storybook feel
+   ========================================================================== */
+body {
+    background-image:
+        linear-gradient(rgba(116, 86, 142, .022) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(116, 86, 142, .022) 1px, transparent 1px) !important;
+}
+
+.main-header {
+    border-bottom: 1px solid rgba(226, 202, 240, .26) !important;
+    box-shadow: 0 8px 28px rgba(18, 11, 32, .14) !important;
+}
+
+@media (min-width: 821px) {
+    .pixel-brand {
+        gap: .5rem;
+        padding: .42rem .92rem;
+        border: 1px solid rgba(235, 198, 134, .45);
+        border-radius: 999px;
+        background: rgba(24, 14, 42, .48);
+        box-shadow: 0 4px 14px rgba(14, 8, 28, .22);
+        transition: border-color .25s ease, background-color .25s ease, transform .25s ease, box-shadow .25s ease;
+    }
+
+    .pixel-brand:hover {
+        border-color: rgba(244, 211, 148, .75);
+        background: rgba(34, 20, 58, .66);
+        transform: translateY(-1px);
+        box-shadow: 0 6px 18px rgba(14, 8, 28, .28);
+    }
+
+    .pixel-brand__label {
+        font-family: var(--font-display);
+        font-size: .86rem;
+        font-weight: 700;
+        font-style: normal;
+        letter-spacing: .1em;
+        line-height: 1;
+        text-transform: lowercase;
+    }
+
+    .pixel-brand__icon {
+        font-size: .88em;
+        opacity: .92;
+    }
+}
+
+.nav-link {
+    border-radius: 8px !important;
+    letter-spacing: .02em;
+    transition: color .2s ease, background-color .2s ease, transform .2s ease;
+}
+
+.nav-link:hover {
+    box-shadow: 0 4px 12px rgba(108, 75, 131, .16) !important;
+    transform: translateY(-1px) !important;
+}
+
+/* Soften chunky offset pixel shadows into refined editorial depth */
+.container > .wrapper,
+.services-card,
+.timeline-content,
+.portfolio-carousel,
+.work-build-card,
+.record-card {
+    box-shadow: 0 12px 30px rgba(56, 34, 86, .08), 0 2px 6px rgba(56, 34, 86, .04) !important;
+    border-radius: 16px !important;
+}
+
+html[data-theme='dark'] .container > .wrapper,
+html[data-theme='dark'] .services-card,
+html[data-theme='dark'] .timeline-content,
+html[data-theme='dark'] .portfolio-carousel,
+html[data-theme='dark'] .work-build-card,
+html[data-theme='dark'] .record-card {
+    box-shadow: 0 16px 36px rgba(6, 2, 16, .42), 0 2px 8px rgba(6, 2, 16, .24) !important;
+}
+
+body.page-home .game-hud {
+    padding: .5rem .95rem;
+    border-radius: 999px;
+    border: 1px solid color-mix(in srgb, var(--accent-primary) 28%, var(--panel-border));
+    background: color-mix(in srgb, var(--surface-card) 86%, transparent);
+    box-shadow: 0 6px 18px rgba(66, 40, 102, .08);
+    font-family: var(--font-heading);
+    font-size: .68rem;
+    font-weight: 600;
+    letter-spacing: .12em;
+    backdrop-filter: blur(8px);
+}
+
+body.page-home #image01 .frame {
+    padding: 3px;
+    box-shadow: 0 14px 32px rgba(66, 40, 102, .18), 0 0 0 1px rgba(235, 198, 134, .32) !important;
+}
+
+body.page-home .hero-quest {
+    padding: .48rem .95rem;
+    border-width: 1px;
+    border-radius: 999px;
+    border-color: color-mix(in srgb, var(--accent-primary) 55%, transparent);
+    background: color-mix(in srgb, var(--accent-primary) 7%, var(--surface-card));
+    font-family: var(--font-heading);
+    font-size: .68rem;
+    font-weight: 600;
+    letter-spacing: .1em;
+}
+
+body.page-home .hero-actions .hire-btn,
+body.page-home .hero-actions .services-btn,
+body.page-home .carousel-item .project-btn,
+.cv-download-button,
+.work-build-action {
+    border-radius: 10px !important;
+    font-family: var(--font-heading) !important;
+    font-weight: 600 !important;
+    letter-spacing: .06em !important;
+    box-shadow: 0 8px 20px rgba(72, 42, 110, .14) !important;
+    transition: transform .22s ease, box-shadow .22s ease, background-color .22s ease, border-color .22s ease !important;
+}
+
+body.page-home .hero-actions .hire-btn:hover,
+body.page-home .hero-actions .services-btn:hover,
+body.page-home .carousel-item .project-btn:hover,
+.cv-download-button:hover,
+.work-build-action:hover {
+    transform: translateY(-2px) !important;
+    box-shadow: 0 12px 24px rgba(72, 42, 110, .2) !important;
+}
+
+body.page-home .hero-actions .services-btn {
+    border-width: 1.5px;
+}
+
+body.page-home .section-heading,
+.services-heading {
+    font-family: var(--font-heading) !important;
+    font-weight: 700 !important;
+    letter-spacing: .06em !important;
+    text-shadow: none !important;
+}
+
+body.page-home .about-card {
+    border-radius: 16px;
+    box-shadow: 0 10px 26px rgba(68, 42, 102, .07), 0 1px 3px rgba(68, 42, 102, .04);
+}
+
+body.page-home .about-card:hover {
+    box-shadow: 0 14px 32px rgba(68, 42, 102, .11), 0 2px 6px rgba(68, 42, 102, .05);
+}
+
+body.page-home .portfolio-carousel {
+    padding: 1.5rem 1.75rem !important;
+    border-radius: 20px !important;
+    box-shadow: 0 18px 38px rgba(66, 40, 102, .09), 0 2px 8px rgba(66, 40, 102, .04) !important;
+}
+
+body.page-home .carousel-item img {
+    border: 6px solid var(--surface-card) !important;
+    border-radius: 12px !important;
+    box-shadow: 0 10px 26px rgba(40, 24, 64, .12) !important;
+}
+
+body.page-home .carousel-item .project-number {
+    padding: .32rem .75rem;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--accent-gold) 20%, var(--surface-card));
+    border: 1px solid color-mix(in srgb, var(--accent-gold) 55%, var(--panel-border));
+    color: var(--color-black-text-title);
+    font-family: var(--font-heading);
+    font-size: .64rem;
+    font-weight: 600;
+    letter-spacing: .12em;
+    box-shadow: none;
+}
+
+body.page-home .carousel-item .project-btn {
+    padding: .75rem 1.6rem !important;
+}
+
+.mascot-speech {
+    border-radius: 12px;
+    box-shadow: 0 10px 24px rgba(56, 34, 86, .14);
+    font-family: var(--font-body);
+    font-weight: 500;
+    font-size: .78rem;
+    line-height: 1.4;
+}
+
+.timeline .expand-btn,
+.timeline .expand-btn:hover {
+    box-shadow: 0 6px 16px rgba(56, 34, 86, .12) !important;
+    border-radius: 10px !important;
+}
+
+/* ==========================================================================
+   Quest Log intro - frameless text (no background container)
+   ========================================================================== */
+body.page-trackrecord .service-intro,
+body.page-trackrecord .service-intro > .wrapper,
+body.page-trackrecord .service-intro .inner {
+    background: transparent !important;
+    background-image: none !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    border-radius: 0 !important;
+}
+
+body.page-trackrecord .service-intro > .wrapper {
+    padding-top: 0 !important;
+    padding-bottom: .5rem !important;
+}
+
+/* ==========================================================================
+   Why Work With Me - single unified pink card & compact contact link spacing
+   ========================================================================== */
+#services-container-difcolor.why-me-section > .wrapper,
+#services-container-difcolor.why-me-section .services-inner {
+    background: transparent !important;
+    background-image: none !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+}
+
+html[data-theme='light'] #services-container-difcolor.why-me-section {
+    background: color-mix(in srgb, var(--color-card-pink-neon) 42%, #ffffff) !important;
+    background-image: none !important;
+}
+
+body.page-trackrecord .why-me-grid .why-me-contact {
+    justify-content: flex-start !important;
+    gap: .9rem 2rem !important;
+}
+
+body.page-trackrecord .why-me-grid .why-me-contact-title {
+    margin: 0 !important;
+    flex-basis: 100%;
+}
+
+body.page-trackrecord .why-me-grid .why-me-contact-actions {
+    margin-left: auto;
+}
+
+@media (max-width: 960px) {
+    body.page-trackrecord .why-me-grid .why-me-contact-actions {
+        margin-left: 0;
+        flex-basis: 100%;
+        justify-content: flex-start;
+    }
+}
+
+/* ==========================================================================
+   Compact Interactive Fun Facts Card - Top-Right Next to Profile (Hidden Mobile)
+   ========================================================================== */
+body.page-home .hero-profile-row {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    width: 100%;
+    gap: clamp(1.25rem, 3vw, 2.5rem);
+    margin: 0 0 1.15rem;
+}
+
+body.page-home .hero-profile-row #image01.hero-portrait {
+    margin: 0;
+    flex: 0 0 auto;
+}
+
+body.page-home .fact-widget {
+    position: relative;
+    flex: 0 1 auto;
+    width: clamp(208px, 24vw, 258px);
+    margin: clamp(.9rem, 2.2vw, 1.75rem) clamp(1.2rem, 4.2vw, 3.25rem) 0 auto;
+    padding: .7rem .88rem .74rem;
+    border: 1px solid rgba(212, 134, 174, .42);
+    border-radius: 14px;
+    background: var(--color-bg);
+    box-shadow:
+        0 10px 24px rgba(138, 66, 108, .1),
+        0 2px 5px rgba(138, 66, 108, .05);
+    text-align: left;
+    transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease;
+}
+
+html[data-theme='dark'] body.page-home .fact-widget {
+    background: var(--color-bg);
+    border-color: rgba(235, 166, 206, .34);
+    box-shadow: 0 14px 28px rgba(5, 2, 14, .45);
+}
+
+body.page-home .fact-widget:hover {
+    transform: translateY(-2px);
+    border-color: rgba(214, 118, 168, .68);
+    box-shadow:
+        0 14px 28px rgba(138, 66, 108, .15),
+        0 2px 8px rgba(138, 66, 108, .07);
+}
+
+.fact-widget__head {
+    display: flex;
+    align-items: center;
+    gap: .42rem;
+    padding-bottom: .42rem;
+    margin-bottom: .48rem;
+    border-bottom: 1px solid rgba(202, 128, 166, .26);
+}
+
+.fact-widget__mascot {
+    width: 22px;
+    height: 22px;
+    object-fit: contain;
+    display: block;
+    flex: 0 0 auto;
+    pointer-events: none;
+    filter: drop-shadow(0 2px 4px rgba(92, 42, 82, .16));
+}
+
+.fact-widget__eyebrow {
+    font-family: var(--font-heading);
+    font-size: .66rem;
+    font-weight: 700;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: #9e4776;
+}
+
+html[data-theme='dark'] .fact-widget__eyebrow {
+    color: #f0a8cf;
+}
+
+.fact-widget__text {
+    margin: 0 0 .6rem;
+    height: 5.8em;
+    display: flex;
+    align-items: center;
+    font-family: var(--font-body);
+    font-size: .76rem;
+    line-height: 1.44;
+    color: var(--color-black-text);
+    overflow: hidden;
+    transition: opacity .18s ease, transform .18s ease;
+}
+
+.fact-widget.is-updating .fact-widget__text {
+    opacity: 0;
+    transform: translateY(3px);
+}
+
+.fact-widget__btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .42rem;
+    width: 100%;
+    padding: .42rem .75rem;
+    border: 1px solid rgba(196, 102, 152, .42);
+    border-radius: 8px;
+    background: var(--color-bg);
+    color: #8c3865;
+    font-family: var(--font-heading);
+    font-size: .65rem;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    cursor: pointer;
+    box-shadow: none;
+    transition: transform .18s ease, background-color .18s ease, border-color .18s ease, color .18s ease;
+}
+
+.fact-widget.has-fact .fact-widget__btn {
+    background: rgba(196, 102, 152, .12);
+}
+
+html[data-theme='dark'] .fact-widget__btn {
+    background: var(--color-bg);
+    border-color: rgba(235, 146, 198, .42);
+    color: #f6bee0;
+}
+
+html[data-theme='dark'] .fact-widget.has-fact .fact-widget__btn {
+    background: rgba(235, 146, 198, .15);
+    border-color: rgba(235, 146, 198, .38);
+    color: #f6bee0;
+}
+
+.fact-widget__btn:hover,
+.fact-widget.has-fact .fact-widget__btn:hover {
+    background: #b9578b;
+    border-color: #b9578b;
+    color: #ffffff;
+    transform: translateY(-1px);
+}
+
+html[data-theme='dark'] .fact-widget__btn:hover,
+html[data-theme='dark'] .fact-widget.has-fact .fact-widget__btn:hover {
+    background: #d878ad;
+    border-color: #d878ad;
+    color: #160c22;
+}
+
+.fact-widget__btn:active {
+    transform: translateY(0) scale(.985);
+}
+
+.fact-widget__btn:focus-visible {
+    outline: 2px solid #b9578b;
+    outline-offset: 2px;
+}
+
+.fact-widget__btn-icon {
+    display: inline-block;
+    font-size: .88rem;
+    line-height: 1;
+    transition: transform .36s cubic-bezier(.22, 1, .36, 1);
+}
+
+.fact-widget__btn:hover .fact-widget__btn-icon {
+    transform: rotate(135deg);
+}
+
+.fact-widget.is-updating .fact-widget__btn-icon {
+    transform: rotate(360deg);
+}
+
+/* Mobile & narrow centered hero view: skip Fun Facts and center entire hero */
+@media (max-width: 768px) {
+    body.page-home .hero-profile-row {
+        justify-content: center;
+    }
+
+    body.page-home .fact-widget {
+        display: none !important;
+    }
+
+    body.page-home .hero-copy {
+        text-align: center;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    body.page-home #text16.hero-title {
+        text-align: center;
+        margin-left: auto !important;
+        margin-right: auto !important;
+    }
+
+    body.page-home .hero-meta {
+        align-items: center;
+    }
+
+    body.page-home .hero-meta li {
+        justify-content: center;
+    }
+
+    body.page-home .hero-quest {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    body.page-home .hero-actions {
+        justify-content: center !important;
+    }
+}
+
+/* ==========================================================================
+   Quest Log Mascot - Ambient Sparkles, Click Light-Up Glow & Outward Stars
+   ========================================================================== */
+.why-me-ambient-star {
+    position: absolute;
+    pointer-events: none;
+    line-height: 1;
+    z-index: 4;
+    color: var(--accent-gold);
+    text-shadow: 0 0 8px color-mix(in srgb, var(--accent-gold) 70%, transparent);
+    animation: why-me-ambient-twinkle 2.8s ease-in-out infinite;
+}
+
+.why-me-ambient-star--1 {
+    top: -10%;
+    left: -8%;
+    font-size: .82rem;
+    animation-delay: 0s;
+}
+
+.why-me-ambient-star--2 {
+    top: 4%;
+    right: -12%;
+    font-size: .72rem;
+    color: var(--accent-primary);
+    text-shadow: 0 0 8px color-mix(in srgb, var(--accent-primary) 65%, transparent);
+    animation-delay: .8s;
+}
+
+.why-me-ambient-star--3 {
+    bottom: 14%;
+    left: -14%;
+    font-size: .64rem;
+    color: var(--accent-secondary);
+    text-shadow: 0 0 8px color-mix(in srgb, var(--accent-secondary) 65%, transparent);
+    animation-delay: 1.5s;
+}
+
+.why-me-ambient-star--4 {
+    bottom: -4%;
+    right: -6%;
+    font-size: .74rem;
+    animation-delay: 2.1s;
+}
+
+@keyframes why-me-ambient-twinkle {
+    0%, 100% { opacity: .45; transform: scale(.82) rotate(0deg); }
+    50% { opacity: 1; transform: scale(1.16) rotate(18deg); }
+}
+
+.why-me-mascot-button.is-sparkling .why-me-ambient-star {
+    opacity: 1;
+    transform: scale(1.35) rotate(24deg);
+    text-shadow: 0 0 12px rgba(255, 224, 152, .95);
+}
+.why-me-mascot-button {
+    overflow: visible;
+    transition: transform .35s cubic-bezier(.22, 1, .36, 1);
+}
+
+.why-me-mascot-button:hover {
+    transform: translateY(-3px) scale(1.03);
+}
+
+.why-me-mascot-button .why-me-mascot {
+    transition: filter .32s ease, transform .32s cubic-bezier(.22, 1, .36, 1);
+}
+
+.why-me-mascot-button.is-sparkling {
+    transform: translateY(-4px) scale(1.09);
+}
+
+.why-me-mascot-button.is-sparkling .why-me-mascot {
+    filter:
+        brightness(1.18)
+        drop-shadow(0 0 14px rgba(255, 224, 152, .92))
+        drop-shadow(0 0 28px rgba(196, 132, 255, .62));
+}
+
+.why-me-grid.is-mascot-lit .why-me-sparkle {
+    opacity: 1 !important;
+    transform: scale(1.38) rotate(24deg);
+    text-shadow:
+        0 0 14px rgba(255, 224, 152, .95),
+        0 0 26px rgba(196, 132, 255, .75);
+    transition: transform .35s ease, text-shadow .35s ease;
+}
+
+.mascot-star-burst {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    z-index: 6;
+    pointer-events: none;
+    line-height: 1;
+    font-size: var(--star-size, 1rem);
+    color: var(--star-color, var(--accent-gold));
+    text-shadow: 0 0 10px currentColor, 0 0 18px rgba(255, 226, 158, .75);
+    transform: translate(-50%, -50%) scale(0.25);
+    opacity: 0;
+    animation: mascot-star-radiate var(--star-dur, 920ms) cubic-bezier(.16, .84, .32, 1) var(--star-delay, 0ms) forwards;
+}
+
+@keyframes mascot-star-radiate {
+    0% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.25) rotate(0deg);
+    }
+    18% {
+        opacity: 1;
+        transform:
+            translate(calc(-50% + var(--dx) * 0.28), calc(-50% + var(--dy) * 0.28))
+            scale(1.18)
+            rotate(calc(var(--rot, 60deg) * 0.3));
+    }
+    70% {
+        opacity: 0.92;
+        transform:
+            translate(calc(-50% + var(--dx) * 0.85), calc(-50% + var(--dy) * 0.85))
+            scale(0.95)
+            rotate(calc(var(--rot, 60deg) * 0.82));
+    }
+    100% {
+        opacity: 0;
+        transform:
+            translate(calc(-50% + var(--dx)), calc(-50% + var(--dy)))
+            scale(0.45)
+            rotate(var(--rot, 60deg));
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .mascot-star-burst {
+        display: none;
+    }
 }
