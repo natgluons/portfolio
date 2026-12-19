@@ -448,61 +448,277 @@ html.nat-intro-active .welcome-popup {
 }
 
 .nat-intro__clouds {
-    bottom: -3%;
-    left: -9%;
+    bottom: -2%;
+    left: -7%;
     z-index: 1;
-    width: 118%;
-    opacity: 0.94;
+    width: 114%;
+    opacity: 0.92;
     filter: drop-shadow(0 12px 20px rgba(141, 79, 191, 0.13));
 }
 
-.nat-intro__book {
-    top: 3%;
-    left: -12%;
-    z-index: 2;
-    width: 124%;
-    transform-origin: 50% 70%;
-    transition: opacity 0.45s ease, transform 0.75s cubic-bezier(0.2, 0.8, 0.2, 1);
-}
-
-.nat-intro__book--open {
-    top: 8%;
-    left: -4%;
+/* 3D Physical Hardcover Book Stage */
+.nat-intro__book3d {
+    position: absolute;
+    top: 10%;
+    left: 24%;
     z-index: 3;
-    width: 108%;
-    opacity: 0;
-    transform: translateY(8px) scale(0.88) rotate(-3deg);
+    width: 52%;
+    aspect-ratio: 590 / 846;
+    perspective: 1800px;
+    perspective-origin: 48% 50%;
+    transform-style: preserve-3d;
+    transform: rotate(-3deg);
+    transition: transform 1.05s cubic-bezier(0.24, 0.82, 0.22, 1);
 }
 
-.nat-intro__bookmark {
-    top: 42%;
-    left: 0;
-    z-index: 4;
-    width: 14%;
-    transform: rotate(-7deg);
-    transform-origin: 50% 8%;
-    filter: drop-shadow(0 5px 8px rgba(86, 34, 116, 0.18));
-    transition: opacity 0.4s ease, transform 0.6s ease;
+.nat-intro__book-back {
+    position: absolute;
+    inset: 2% 4% 9% 6%;
+    border-radius: 3px 10px 10px 3px;
+    background: linear-gradient(135deg, #4b2a66 0%, #311749 100%);
+    border: 1.5px solid rgba(236, 198, 128, 0.48);
+    box-shadow: 0 22px 38px rgba(42, 18, 68, 0.34);
+    transform: translateZ(-4px);
+}
+
+.nat-intro[data-theme="dark"] .nat-intro__book-back {
+    background: linear-gradient(135deg, #2a1342 0%, #160926 100%);
+    box-shadow: 0 26px 46px rgba(5, 2, 14, 0.65);
+}
+
+/* Right-hand open page revealed underneath the turning leaves */
+.nat-intro__book-spread {
+    position: absolute;
+    inset: 3.2% 6.8% 10.5% 8.5%;
+    border-radius: 2px 7px 7px 2px;
+    background:
+        linear-gradient(90deg, rgba(84, 52, 112, 0.16) 0%, rgba(84, 52, 112, 0.03) 12%, transparent 24%),
+        linear-gradient(180deg, #fffaf0 0%, #f7efe0 100%);
+    border: 1px solid rgba(212, 173, 102, 0.55);
+    box-shadow: inset 0 0 18px rgba(173, 134, 72, 0.12);
+    display: flex;
+    padding: 9%;
+    transform: translateZ(-1px);
+    opacity: 0;
+    transition: opacity 0.25s ease;
+}
+
+.nat-intro.is-opening .nat-intro__book-spread,
+.nat-intro__art:hover .nat-intro__book-spread {
+    opacity: 1;
+}
+
+.nat-intro__page-right,
+.nat-intro__leaf-back {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5%;
+    padding: 8% 10%;
+    text-align: center;
+    color: #462b61;
+    border: 1px solid rgba(196, 155, 86, 0.45);
+}
+
+.nat-intro__page-rule {
+    position: absolute;
+    inset: 4px;
+    border: 1px solid rgba(196, 155, 86, 0.24);
+    pointer-events: none;
+}
+
+.nat-intro__page-kicker {
+    font-family: "Space Grotesk", sans-serif;
+    font-size: clamp(6px, 0.65vw, 9px);
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: #96703c;
+}
+
+.nat-intro__page-heading {
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: clamp(16px, 2.2vw, 30px);
+    font-weight: 600;
+    font-style: italic;
+    line-height: 1.05;
+    color: #42255d;
+}
+
+.nat-intro__page-heading--script {
+    font-size: clamp(20px, 2.7vw, 36px);
+}
+
+.nat-intro__page-ornament {
+    font-size: clamp(9px, 1vw, 13px);
+    color: #c2954b;
+    line-height: 1;
+}
+
+.nat-intro__page-sub {
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: clamp(9px, 1.05vw, 14px);
+    font-style: italic;
+    color: #775a91;
+}
+
+.nat-intro__page-lines {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    width: 68%;
+    margin-top: 4%;
+    opacity: 0.42;
+}
+
+.nat-intro__page-lines span {
+    display: block;
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #8c69a8, transparent);
+}
+
+.nat-intro__page-lines span:nth-child(2) {
+    width: 82%;
+}
+
+.nat-intro__page-lines span:nth-child(3) {
+    width: 60%;
+}
+
+/* Turning cream parchment leaves inside the 3D book */
+.nat-intro__leaf {
+    position: absolute;
+    inset: 3.2% 6.8% 10.5% 8.5%;
+    transform-origin: left center;
+    transform-style: preserve-3d;
+    border-radius: 2px 7px 7px 2px;
+    background:
+        linear-gradient(90deg, rgba(84, 52, 112, 0.14) 0%, rgba(255, 252, 245, 0) 14%),
+        linear-gradient(180deg, #fffaf0 0%, #f4ead6 100%);
+    border: 1px solid rgba(212, 173, 102, 0.45);
+    box-shadow: 0 4px 12px rgba(45, 22, 68, 0.14);
+    transform: rotateY(0deg);
+    opacity: 0;
+    pointer-events: none;
+    transition:
+        transform 1.02s cubic-bezier(0.3, 0.06, 0.2, 1),
+        opacity 0.22s ease;
+}
+
+.nat-intro__leaf--1 { z-index: 5; }
+.nat-intro__leaf--2 { z-index: 4; }
+.nat-intro__leaf--3 {
+    z-index: 3;
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+}
+
+.nat-intro__leaf-front,
+.nat-intro__leaf-back {
+    position: absolute;
+    inset: 0;
+    border-radius: 2px 7px 7px 2px;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    background:
+        linear-gradient(90deg, rgba(84, 52, 112, 0.14) 0%, transparent 15%),
+        linear-gradient(180deg, #fffaf0 0%, #f5ecdc 100%);
+    border: 1px solid rgba(212, 173, 102, 0.5);
+}
+
+.nat-intro__leaf-back {
+    transform: rotateY(180deg);
+    border-radius: 7px 2px 2px 7px;
+    background:
+        linear-gradient(270deg, rgba(84, 52, 112, 0.16) 0%, transparent 16%),
+        linear-gradient(180deg, #fffaf0 0%, #f7efe0 100%);
+    padding: 9%;
+}
+
+/* Front velvet cover leaf hinged along left ribbed spine */
+.nat-intro__cover-leaf {
+    position: absolute;
+    inset: 0;
+    z-index: 6;
+    transform-origin: 7.5% 50%;
+    transform-style: preserve-3d;
+    transform: rotateY(0deg);
+    transition: transform 1.08s cubic-bezier(0.28, 0.04, 0.18, 1);
+    will-change: transform;
+}
+
+.nat-intro__book {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    filter: drop-shadow(0 14px 24px rgba(40, 18, 66, 0.28));
+}
+
+.nat-intro__cover-inner {
+    position: absolute;
+    inset: 2% 4% 9% 6%;
+    border-radius: 10px 3px 3px 10px;
+    transform: rotateY(180deg);
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    background:
+        linear-gradient(270deg, rgba(0, 0, 0, 0.25) 0%, transparent 15%),
+        linear-gradient(135deg, #5d367c 0%, #3d1f59 100%);
+    border: 1.5px solid rgba(235, 196, 122, 0.55);
+    box-shadow: inset 0 0 0 10px rgba(235, 196, 122, 0.12);
+}
+
+.nat-intro[data-theme="dark"] .nat-intro__cover-inner {
+    background:
+        linear-gradient(270deg, rgba(0, 0, 0, 0.35) 0%, transparent 15%),
+        linear-gradient(135deg, #32174c 0%, #1c0b2e 100%);
+}
+
+/* Subtle inviting peek on hover */
+.nat-intro__art:hover .nat-intro__cover-leaf {
+    transform: rotateY(-14deg);
+}
+
+.nat-intro__art:hover .nat-intro__leaf--1 {
+    opacity: 0.9;
+    transform: rotateY(-6deg);
 }
 
 .nat-intro__sparkles {
-    top: -8%;
-    left: -10%;
+    top: -6%;
+    left: -8%;
     z-index: 5;
-    width: 120%;
-    opacity: 0.84;
+    width: 116%;
+    opacity: 0.72;
     mix-blend-mode: screen;
     animation: nat-twinkle 4.2s ease-in-out infinite;
 }
 
 .nat-intro__mascot {
-    top: -3%;
-    left: 34%;
+    top: -4%;
+    left: 39.5%;
     z-index: 6;
-    width: 32%;
+    width: 21%;
+    opacity: 0;
     filter: drop-shadow(0 9px 13px var(--ni-shadow));
+    transition: opacity 0.12s ease, transform 0.6s ease;
+}
+
+.nat-intro__mascot.is-landed {
+    opacity: 1;
+    transition: none;
     animation: nat-mascot-bob 3.4s ease-in-out infinite;
-    transition: opacity 0.4s ease, transform 0.6s ease;
 }
 
 .nat-intro__stage::after {
@@ -580,10 +796,10 @@ html.nat-intro-active .welcome-popup {
     display: grid;
     place-items: center;
     pointer-events: none;
-    transition: opacity 0.55s ease, visibility 0.55s ease;
+    transition: opacity 0.45s ease, visibility 0.45s ease;
 }
 
-.nat-intro.is-revealing .nat-intro__prelude {
+.nat-intro.is-revealed .nat-intro__prelude {
     opacity: 0;
     visibility: hidden;
 }
@@ -676,26 +892,78 @@ html.nat-intro-active .welcome-popup {
     transform: translate(-50%, -50%) translateX(38vw) translateY(2vh) scale(0.86);
 }
 
+.nat-intro.is-revealing .nat-intro__prelude-cloud,
+.nat-intro.is-revealing .nat-intro__prelude-sparkles {
+    opacity: 0;
+}
+
 .nat-intro__prelude-mascot {
     position: absolute;
     top: 59%;
     left: 50%;
-    width: clamp(150px, 20vw, 230px);
+    width: clamp(140px, 18vw, 210px);
     opacity: 0;
-    transform: translate(-50%, -50%) translateY(40px) scale(0.6);
+    transform: translate(-50%, -50%) translateY(36px) scale(0.54);
     filter: drop-shadow(0 18px 24px var(--ni-shadow));
-    transition: opacity 0.5s ease, transform 0.85s cubic-bezier(0.34, 1.56, 0.64, 1);
+    transition: opacity 0.45s ease, transform 0.85s cubic-bezier(0.34, 1.48, 0.64, 1);
+    will-change: transform, opacity;
 }
 
 .nat-intro.is-cloud-away .nat-intro__prelude-mascot {
     opacity: 1;
-    transform: translate(-50%, -50%) translateY(0) scale(1);
+    transform: translate(-50%, -50%) translateY(0) scale(0.92);
 }
 
-.nat-intro.is-revealing .nat-intro__prelude-mascot {
-    opacity: 0;
-    transform: translate(-50%, -50%) translateY(-150px) scale(0.78);
-    transition-delay: 0s;
+.nat-intro.is-revealing .nat-intro__prelude-mascot.is-flying {
+    opacity: 1;
+    animation: nat-prelude-mascot-fly 1.08s linear forwards;
+}
+
+.nat-intro.is-revealed .nat-intro__prelude-mascot {
+    opacity: 0 !important;
+    transition: none;
+}
+
+/* Smooth ease-in-out cubic spline arc from center to top of the book */
+@keyframes nat-prelude-mascot-fly {
+    0% {
+        transform: translate(-50%, -50%) translate3d(0px, 0px, 0) scale(0.92) rotate(0deg);
+    }
+    20% {
+        transform:
+            translate(-50%, -50%)
+            translate3d(calc(var(--fly-dx, 0px) * 0.14 + 8px), calc(var(--fly-dy, -160px) * 0.16 - 6px), 0)
+            scale(calc(0.92 + (var(--fly-scale, 0.72) - 0.92) * 0.16))
+            rotate(-3.5deg);
+    }
+    40% {
+        transform:
+            translate(-50%, -50%)
+            translate3d(calc(var(--fly-dx, 0px) * 0.42 + 16px), calc(var(--fly-dy, -160px) * 0.46 - 14px), 0)
+            scale(calc(0.92 + (var(--fly-scale, 0.72) - 0.92) * 0.45))
+            rotate(-5.5deg);
+    }
+    60% {
+        transform:
+            translate(-50%, -50%)
+            translate3d(calc(var(--fly-dx, 0px) * 0.72 + 12px), calc(var(--fly-dy, -160px) * 0.76 - 12px), 0)
+            scale(calc(0.92 + (var(--fly-scale, 0.72) - 0.92) * 0.74))
+            rotate(-3deg);
+    }
+    80% {
+        transform:
+            translate(-50%, -50%)
+            translate3d(calc(var(--fly-dx, 0px) * 0.92 + 4px), calc(var(--fly-dy, -160px) * 0.95 - 5px), 0)
+            scale(calc(0.92 + (var(--fly-scale, 0.72) - 0.92) * 0.94))
+            rotate(-0.8deg);
+    }
+    100% {
+        transform:
+            translate(-50%, -50%)
+            translate3d(var(--fly-dx, 0px), var(--fly-dy, -160px), 0)
+            scale(var(--fly-scale, 0.72))
+            rotate(0deg);
+    }
 }
 
 .nat-intro__prelude-sparkles {
@@ -737,31 +1005,46 @@ html.nat-intro-active .welcome-popup {
 }
 
 .nat-intro.is-revealing .nat-intro__center {
-    animation: nat-center-in 1.05s cubic-bezier(0.2, 0.8, 0.2, 1) 0.35s both;
+    animation: nat-center-in 1.05s cubic-bezier(0.2, 0.8, 0.2, 1) 0.25s both;
 }
 
 .nat-intro.is-opening .nat-intro__mascot {
-    animation: nat-mascot-jump 0.92s cubic-bezier(0.34, 1.45, 0.64, 1) forwards;
-}
-
-.nat-intro.is-opening .nat-intro__book--closed {
-    opacity: 0;
-    transform: translateY(8px) rotate(-8deg) scale(0.9);
-}
-
-.nat-intro.is-opening .nat-intro__book--open {
     opacity: 1;
-    transform: translateY(0) scale(1.035);
-    transition-delay: 0.24s;
+    animation: nat-mascot-jump 0.88s cubic-bezier(0.34, 1.45, 0.64, 1) forwards;
 }
 
-.nat-intro.is-opening .nat-intro__bookmark {
-    opacity: 0;
-    transform: translate(-12px, 22px) rotate(-19deg);
+/* 3D Book-Opening Sequence: center spread, swing cover, fan parchment pages */
+.nat-intro.is-opening .nat-intro__book3d {
+    transform: translateX(42%) rotate(0deg) scale(1.04);
+}
+
+.nat-intro.is-opening .nat-intro__cover-leaf,
+.nat-intro.is-opening .nat-intro__art:hover .nat-intro__cover-leaf {
+    transform: rotateY(-168deg);
+    transition-delay: 0.08s;
+}
+
+.nat-intro.is-opening .nat-intro__leaf {
+    opacity: 1;
+}
+
+.nat-intro.is-opening .nat-intro__leaf--1 {
+    transform: rotateY(-164deg);
+    transition-delay: 0.22s;
+}
+
+.nat-intro.is-opening .nat-intro__leaf--2 {
+    transform: rotateY(-162deg);
+    transition-delay: 0.38s;
+}
+
+.nat-intro.is-opening .nat-intro__leaf--3 {
+    transform: rotateY(-160deg);
+    transition-delay: 0.54s;
 }
 
 .nat-intro.is-opening .nat-intro__stage::after {
-    animation: nat-page-flash 0.95s ease 0.32s forwards;
+    animation: nat-page-flash 1.05s ease 0.62s forwards;
 }
 
 @keyframes nat-mascot-bob {
@@ -1128,7 +1411,8 @@ html.nat-intro-active .welcome-popup {
     }
 
     .nat-intro.is-revealing .nat-intro__heading-block,
-    .nat-intro.is-revealing .nat-intro__center {
+    .nat-intro.is-revealing .nat-intro__center,
+    .nat-intro.is-revealing .nat-intro__mascot {
         opacity: 1;
         transform: none;
     }

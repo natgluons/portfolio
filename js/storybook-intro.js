@@ -63,6 +63,9 @@
         const preludeLines = Array.from(root.querySelectorAll('.nat-intro__prelude-line'));
         const preludeTexts = Array.from(root.querySelectorAll('.nat-intro__prelude-text'));
         const introMascots = Array.from(root.querySelectorAll('.nat-intro__mascot, .nat-intro__prelude-mascot'));
+        const preludeMascot = root.querySelector('.nat-intro__prelude-mascot');
+        const bookMascot = root.querySelector('.nat-intro__mascot');
+        const introCenter = root.querySelector('.nat-intro__center');
         const footer = root.querySelector('.nat-intro__footer');
         const explicitTheme = config.theme === 'light' || config.theme === 'dark' ? config.theme : null;
         const onEnter = typeof config.onEnter === 'function' ? config.onEnter : null;
@@ -177,7 +180,7 @@
                 if (name) {
                     image.src = name === 'storybook-open'
                         ? SVG_BASE + nextTheme + '/intro-' + name + '.svg'
-                        : PNG_BASE + nextTheme + '-' + name + '.png';
+                        : PNG_BASE + nextTheme + '-' + name + '.png?v=nath-fancy-20261220';
                 }
             });
 
@@ -292,7 +295,7 @@
             const reduced = prefersReducedMotion();
             later(function () {
                 finish({ animate: !reduced });
-            }, reduced ? 420 : 1480);
+            }, reduced ? 420 : 1780);
         }
 
         function typeLine(line, speed) {
@@ -324,8 +327,67 @@
                     target.textContent = '';
                 }
             });
+            if (preludeMascot) {
+                preludeMascot.classList.remove('is-flying');
+                preludeMascot.style.removeProperty('--fly-dx');
+                preludeMascot.style.removeProperty('--fly-dy');
+                preludeMascot.style.removeProperty('--fly-scale');
+            }
+            if (bookMascot) {
+                bookMascot.classList.remove('is-landed');
+            }
             root.classList.remove('is-cloud-away', 'is-revealing', 'is-revealed', 'is-opening', 'is-leaving');
             root.classList.add('is-prelude');
+        }
+
+        function launchMascotToBook() {
+            if (!preludeMascot || !bookMascot) {
+                return;
+            }
+            const fromRect = preludeMascot.getBoundingClientRect();
+            // Temporarily measure the book mascot at its final resting position.
+            let prevTransform = '';
+            let prevTransition = '';
+            if (introCenter) {
+                prevTransform = introCenter.style.transform;
+                prevTransition = introCenter.style.transition;
+                introCenter.style.transition = 'none';
+                introCenter.style.transform = 'none';
+            }
+            const toRect = bookMascot.getBoundingClientRect();
+            if (introCenter) {
+                introCenter.style.transform = prevTransform;
+                introCenter.style.transition = prevTransition;
+            }
+
+            if (fromRect.width > 0 && toRect.width > 0) {
+                const fromCx = fromRect.left + fromRect.width / 2;
+                const fromCy = fromRect.top + fromRect.height / 2;
+                const toCx = toRect.left + toRect.width / 2;
+                const toCy = toRect.top + toRect.height / 2;
+                // Prelude mascot currently renders at scale(0.92), so recover its unscaled base width.
+                const baseWidth = fromRect.width / 0.92;
+                const targetScale = toRect.width / baseWidth;
+
+                preludeMascot.style.setProperty('--fly-dx', (toCx - fromCx).toFixed(1) + 'px');
+                preludeMascot.style.setProperty('--fly-dy', (toCy - fromCy).toFixed(1) + 'px');
+                preludeMascot.style.setProperty('--fly-scale', targetScale.toFixed(3));
+            }
+            preludeMascot.classList.add('is-flying');
+
+            // Play a quick happy blink mid-flight, then return to default.
+            stopMascotVariation();
+            later(function () {
+                if (!closed && !opening) {
+                    setIntroMascotSource(MASCOT_VARIATION_SRC);
+                }
+            }, 240);
+            later(function () {
+                if (!closed && !opening) {
+                    setIntroMascotSource(MASCOT_DEFAULT_SRC);
+                    scheduleMascotVariation();
+                }
+            }, 640);
         }
 
         function startPrelude() {
@@ -337,6 +399,9 @@
                 preludeTexts.forEach(function (target) {
                     target.textContent = target.getAttribute('data-text') || '';
                 });
+                if (bookMascot) {
+                    bookMascot.classList.add('is-landed');
+                }
                 root.classList.add('is-revealing');
                 later(function () {
                     root.classList.add('is-revealed');
@@ -355,12 +420,16 @@
                 root.classList.add('is-cloud-away');
             }, 1750);
             later(function () {
+                launchMascotToBook();
                 root.classList.add('is-revealing');
             }, 2550);
             later(function () {
+                if (bookMascot) {
+                    bookMascot.classList.add('is-landed');
+                }
                 root.classList.add('is-revealed');
                 focusStart();
-            }, 3450);
+            }, 3630);
         }
 
         function show() {
