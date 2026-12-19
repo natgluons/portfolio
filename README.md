@@ -1,35 +1,13 @@
-# Portfolio
+# Hi, I'm Natasha ✦
 
-An interactive web portfolio showcasing my work, tools, creative projects, educational background, and achievements.
+Welcome to my repository, where I designed and built my web portfolio from scratch.
 
-Link: https://natgluons.github.io/portfolio/
+**[Visit the live portfolio →](https://natgluons.github.io/portfolio/)**
 
-## Run locally
+Inside, you'll find my work across AI/ML engineering, research, creative projects, experience, and publications (wrapped in a little interactive storybook world).
 
-Requires Python 3.8+.
+---
 
-From the project root:
+If you're looking to run or inspect the project locally, see [context-for-dev.md](context-for-dev.md).
 
-```bash
-python serve.py
-```
-
-Then open **http://localhost:5123/**.
-
-`serve.py` serves the site on port 5123 and maps the clean URLs used by the
-navigation (`/home`, `/experience`, `/questlog`) to their matching `.html`
-files, so you can click through every page locally instead of opening each
-HTML file separately.
-
-Handy local URLs:
-
-- http://localhost:8123/ - redirects to the home page
-- http://localhost:8123/home - home page
-- http://localhost:8123/experience - experience and education
-- http://localhost:8123/questlog - quest log
-- http://localhost:8123/home?intro - replay the storybook intro
-- http://localhost:8123/home?skipIntro=1 - skip the intro
-
-> Note: `python -m http.server 8123` also serves the files, but clean links
-> such as `/experience` return 404 with it. Use `python serve.py` for local
-> browsing.
+Like the design? I also co-run [Vowfable](https://vowfable.arpicato.com/) with my husband, where we create custom portfolios, business websites, and digital wedding invitations.
