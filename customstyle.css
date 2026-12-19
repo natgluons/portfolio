@@ -10253,6 +10253,55 @@ html[data-theme='dark'] .fact-widget.has-fact .fact-widget__btn:hover {
     }
 }
 
+/* Light mode: slightly lighter solid social icons with matching outline, no glow */
+html[data-theme='light'] body.page-home .icons li a,
+html[data-theme='light'] .icons li a {
+    border-width: 2px;
+    box-shadow: none !important;
+}
+
+html[data-theme='light'] .icons li a:hover,
+html[data-theme='light'] body.page-home .icons li a:hover {
+    box-shadow: none !important;
+    transform: translateY(-2px) scale(1.06);
+}
+
+html[data-theme='light'] .icon-github a {
+    background-color: #e5bc62;
+    border-color: #e5bc62;
+}
+html[data-theme='light'] .icon-github a svg {
+    fill: #ffffff;
+    filter: none;
+}
+
+html[data-theme='light'] .icon-huggingface a {
+    background-color: #df82b2;
+    border-color: #df82b2;
+}
+html[data-theme='light'] .icon-huggingface a svg {
+    fill: #ffffff;
+    filter: none;
+}
+
+html[data-theme='light'] .icon-linkedin a {
+    background-color: #68b5ca;
+    border-color: #68b5ca;
+}
+html[data-theme='light'] .icon-linkedin a svg {
+    fill: #ffffff;
+    filter: none;
+}
+
+html[data-theme='light'] .icon-whatsapp a {
+    background-color: #a386db;
+    border-color: #a386db;
+}
+html[data-theme='light'] .icon-whatsapp a svg {
+    fill: #ffffff;
+    filter: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
     .mascot-star-burst {
         display: none;
