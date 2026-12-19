@@ -3,7 +3,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const isExperiencePage = document.body.classList.contains('page-workexperience');
   const mascotVariationKey = 'mascot-variation-triggered-at';
-  const mascotImages = Array.from(document.querySelectorAll('.mascot-companion img, .why-me-mascot'));
+  const mascotImages = Array.from(document.querySelectorAll('.mascot-companion img, .why-me-mascot, .fact-widget__mascot'));
   const mascotBaseSources = new Map(mascotImages.map((image) => [image, image.getAttribute('src')]));
   let mascotVariationTimer = 0;
   let mascotVariationExpiresAt = 0;
@@ -51,13 +51,65 @@ document.addEventListener('DOMContentLoaded', () => {
   window.addEventListener('focus', resetExpiredMascotVariation);
   document.addEventListener('visibilitychange', resetExpiredMascotVariation);
 
-  document.querySelector('.why-me-mascot-button')?.addEventListener('click', triggerMascotVariation);
+  // Quest Log mascot: light up & radiate extra stars outward on click
+  const whyMeMascotButton = document.querySelector('.why-me-mascot-button');
+  if (whyMeMascotButton) {
+    const whyMeGrid = whyMeMascotButton.closest('.why-me-grid');
+    let glowTimer = 0;
+    const starGlyphs = ['✦', '✧', '✦', '⋆', '✦', '✧'];
+    const starColors = ['#ffd68f', '#c997ff', '#f595ca', '#fff0c4', '#9be2f8'];
+
+    const burstMascotStars = () => {
+      window.clearTimeout(glowTimer);
+      whyMeMascotButton.classList.remove('is-sparkling');
+      void whyMeMascotButton.offsetWidth;
+      whyMeMascotButton.classList.add('is-sparkling');
+      whyMeGrid?.classList.add('is-mascot-lit');
+
+      glowTimer = window.setTimeout(() => {
+        whyMeMascotButton.classList.remove('is-sparkling');
+        whyMeGrid?.classList.remove('is-mascot-lit');
+      }, 980);
+
+      if (reduceMotion) return;
+
+      const count = 12;
+      for (let i = 0; i < count; i += 1) {
+        const star = document.createElement('span');
+        star.className = 'mascot-star-burst';
+        star.setAttribute('aria-hidden', 'true');
+        star.textContent = starGlyphs[i % starGlyphs.length];
+
+        const baseAngle = (Math.PI * 2 * i) / count;
+        const angle = baseAngle + (Math.random() - 0.5) * 0.35;
+        const distance = 52 + Math.random() * 58;
+        const dx = Math.cos(angle) * distance;
+        const dy = Math.sin(angle) * distance;
+        const rot = (Math.random() > 0.5 ? 1 : -1) * (40 + Math.random() * 75);
+        const size = (0.72 + Math.random() * 0.72).toFixed(2);
+        const dur = Math.round(780 + Math.random() * 340);
+        const delay = Math.round(Math.random() * 90);
+
+        star.style.setProperty('--dx', `${dx.toFixed(1)}px`);
+        star.style.setProperty('--dy', `${dy.toFixed(1)}px`);
+        star.style.setProperty('--rot', `${rot.toFixed(0)}deg`);
+        star.style.setProperty('--star-size', `${size}rem`);
+        star.style.setProperty('--star-color', starColors[i % starColors.length]);
+        star.style.setProperty('--star-dur', `${dur}ms`);
+        star.style.setProperty('--star-delay', `${delay}ms`);
+
+        star.addEventListener('animationend', () => star.remove(), { once: true });
+        whyMeMascotButton.appendChild(star);
+      }
+    };
+
+    whyMeMascotButton.addEventListener('click', () => {
+      triggerMascotVariation();
+      burstMascotStars();
+    });
+  }
 
   document.querySelectorAll('.services-heading, .container, .timeline-item, .carousel-item').forEach((element) => {
-    // On the Experience page the outer container also holds the page titles.
-    // Revealing the whole container hides them until they are scrolled into
-    // view, so leave the container visible. Timeline cards also stay static;
-    // only their body text animates in.
     if (isExperiencePage && (element.matches('#workexperience > .container') || element.matches('.timeline-item'))) {
       return;
     }
@@ -78,7 +130,6 @@ document.addEventListener('DOMContentLoaded', () => {
     document.querySelectorAll('.reveal-ready').forEach((element) => element.classList.add('is-revealed'));
   }
 
-  // Experience page: a quick, subtle reveal for the timeline body text.
   const timelineTexts = isExperiencePage
     ? Array.from(document.querySelectorAll('#workexperience .timeline .expand-content'))
     : [];
@@ -102,97 +153,77 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-    const mascot = document.querySelector('.mascot-companion');
-    if (mascot) {
-      const speech = mascot.querySelector('.mascot-speech');
-      const speechText = mascot.querySelector('.mascot-speech__text') || speech;
-      const speechClose = mascot.querySelector('.mascot-speech__close');
-      const funFacts = [
-        "I once worked with NASA-affiliated researchers to figure out how Mars got its moons.",
-        "I spent part of my master's degree simulating how asteroids would break.",
-        "My husband and I co-founded Vowfable, a digital wedding invitation platform.",
-        "I love writing stories, playing games, and lifting weights.",
-        "I think games are one of the coolest ways to tell a story.",
-        "I got a fully funded LPDP scholarship to study at Imperial College London.",
-        "I studied how fraudsters connect with each other using graphs.",
-        "I won a Best Paper award for research on AI and fraud detection.",
-        "I once made it to the semifinals of an AI hackathon hosted by Bank Indonesia.",
-        "I made a little capybara pet game because, well, capybaras.",
-        "I think more websites should feel like games.",
-        "I have a habit of turning random shower thoughts into coding projects.",
-        "I have a soft spot for tiny, round, ridiculously cute game characters.",
-        "I love trying new tools and seeing what weird things I can make.",
-        "I think even serious technology can be a little silly.",
-        "I love making complicated things feel simple.",
-        "I think the best projects start with 'what if we tried...?'",
-        "I love creating little worlds, whether through code, games, or stories.",
-        "I believe a little curiosity can take you to some pretty unexpected places.",
-        "I've worked with satellite data to learn more about Earth's climate and atmosphere.",
-        "I once wrote a research paper on economics and finance, and made both to the Top 10 finalists.",
-        "I love games filled with adorable animals and strange little creatures like Palworld and Aniimo.",
-        "I love exploring mysterious worlds full of creatures like in Subnautica.",
-        "I think crows are ridiculously cute. They're basically silly flying furballs.",
-        "If a game lets me befriend, collect, or take care of cute creatures, I'm probably going to play it."
-      ];
+  // Interactive Fun Facts Card (Home Hero)
+  const factWidget = document.querySelector('.fact-widget');
+  if (factWidget) {
+    const factText = factWidget.querySelector('[data-fact-text]');
+    const factTrigger = factWidget.querySelector('[data-fact-trigger]');
+    const factBtnLabel = factWidget.querySelector('[data-fact-btn-label]');
 
-    let messageQueue = [];
+    const funFacts = [
+      "I once worked with NASA-affiliated researchers to figure out how Mars got its moons.",
+      "I spent part of my master's degree simulating how asteroids would break.",
+      "My husband and I co-founded Vowfable, a digital wedding invitation platform.",
+      "I love writing stories, playing games, and lifting weights.",
+      "I think games are one of the coolest ways to tell a story.",
+      "I got a fully funded LPDP scholarship to study at Imperial College London.",
+      "I studied how fraudsters connect with each other using graphs.",
+      "I won a Best Paper award for research on AI and fraud detection.",
+      "I once made it to the semifinals of an AI hackathon hosted by Bank Indonesia.",
+      "I made a little capybara pet game because, well, capybaras.",
+      "I think more websites should feel like games.",
+      "I have a habit of turning random shower thoughts into coding projects.",
+      "I have a soft spot for tiny, round, ridiculously cute game characters.",
+      "I love trying new tools and seeing what weird things I can make.",
+      "I think even serious technology can be a little silly.",
+      "I love making complicated things feel simple.",
+      "I think the best projects start with 'what if we tried...?'",
+      "I love creating little worlds, whether through code, games, or stories.",
+      "I believe a little curiosity can take you to some pretty unexpected places.",
+      "I've worked with satellite data to learn more about Earth's climate and atmosphere.",
+      "I once wrote a research paper on economics and finance, and made both to the Top 10 finalists.",
+      "I love games filled with adorable animals and strange little creatures like Palworld and Aniimo.",
+      "I love exploring mysterious worlds full of creatures like in Subnautica.",
+      "I think crows are ridiculously cute. They're basically silly flying furballs.",
+      "If a game lets me befriend, collect, or take care of cute creatures, I'm probably going to play it."
+    ];
+
+    let deck = [];
     let previousMessage = '';
+    let updateTimer = 0;
 
-    const refillQueue = () => {
-      messageQueue = [...funFacts];
-      for (let index = messageQueue.length - 1; index > 0; index -= 1) {
-        const randomIndex = Math.floor(Math.random() * (index + 1));
-        [messageQueue[index], messageQueue[randomIndex]] = [messageQueue[randomIndex], messageQueue[index]];
+    const refillDeck = () => {
+      deck = [...funFacts];
+      for (let i = deck.length - 1; i > 0; i -= 1) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [deck[i], deck[j]] = [deck[j], deck[i]];
       }
-      if (messageQueue[messageQueue.length - 1] === previousMessage && messageQueue.length > 1) {
-        [messageQueue[0], messageQueue[messageQueue.length - 1]] = [messageQueue[messageQueue.length - 1], messageQueue[0]];
+      if (deck[deck.length - 1] === previousMessage && deck.length > 1) {
+        [deck[0], deck[deck.length - 1]] = [deck[deck.length - 1], deck[0]];
       }
     };
 
-    const greet = () => {
-      if (!messageQueue.length) refillQueue();
-      const nextMessage = messageQueue.pop();
-      speechText.textContent = nextMessage;
+    const showNextFact = () => {
+      if (!deck.length) {
+        refillDeck();
+      }
+      const nextMessage = deck.pop();
       previousMessage = nextMessage;
       triggerMascotVariation();
-      // Reopen a dismissed bubble when the mascot is greeted again.
-      mascot.classList.remove('is-dismissed');
-      mascot.classList.remove('is-talking');
-      void mascot.offsetWidth;
-      mascot.classList.add('is-talking');
+
+      window.clearTimeout(updateTimer);
+      factWidget.classList.add('is-updating');
+
+      updateTimer = window.setTimeout(() => {
+        if (factText) factText.textContent = nextMessage;
+        if (factBtnLabel) factBtnLabel.textContent = 'Next fun fact';
+        factWidget.classList.add('has-fact');
+        factWidget.classList.remove('is-updating');
+      }, reduceMotion ? 0 : 150);
     };
 
-    const dismissSpeech = () => {
-      mascot.classList.add('is-dismissed');
-      mascot.classList.remove('is-talking');
-    };
-
-    if (speechClose) {
-      speechClose.addEventListener('click', (event) => {
-        event.stopPropagation();
-        dismissSpeech();
-      });
-      speechClose.addEventListener('keydown', (event) => {
-        // Keep Enter/Space from re-triggering the mascot greeting.
-        event.stopPropagation();
-      });
-    }
-
-    mascot.addEventListener('click', greet);
-    mascot.addEventListener('keydown', (event) => {
-      if (event.key === 'Enter' || event.key === ' ') {
-        event.preventDefault();
-        greet();
-      }
-    });
-
-    if (!reduceMotion) {
-      window.addEventListener('pointermove', (event) => {
-        const x = (event.clientX / window.innerWidth - 0.5) * 10;
-        const y = (event.clientY / window.innerHeight - 0.5) * 8;
-        mascot.style.setProperty('--mascot-x', `${x}px`);
-        mascot.style.setProperty('--mascot-y', `${y}px`);
-      }, { passive: true });
+    if (factTrigger) {
+      factTrigger.addEventListener('click', showNextFact);
     }
   }
 
@@ -206,5 +237,4 @@ document.addEventListener('DOMContentLoaded', () => {
       heading.before(badge);
     }
   });
-
 });
