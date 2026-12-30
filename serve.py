@@ -3,7 +3,7 @@
 
 Run from the project root:
 
-    python serve.py
+    python3 serve.py
 
 Then open http://localhost:5123/.
 
